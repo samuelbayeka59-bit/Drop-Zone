@@ -1,0 +1,163 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Device-ID bound DROP ZONE player account and progression",
+      "type": "object",
+      "properties": {
+        "deviceId": { "type": "string", "description": "Unique sanitized Android device identifier" },
+        "pseudo": { "type": "string", "description": "Player display name chosen on first launch" },
+        "friendCode": { "type": "string", "description": "Unique friend share code like DZ-4829-XY" },
+        "coins": { "type": "integer", "description": "In-game coins balance" },
+        "diamonds": { "type": "integer", "description": "Premium diamonds balance" },
+        "level": { "type": "integer", "description": "Account level" },
+        "xp": { "type": "integer", "description": "Experience points" },
+        "kills": { "type": "integer", "description": "Total career eliminations" },
+        "wins": { "type": "integer", "description": "Total Battle Royale victories" },
+        "matchesPlayed": { "type": "integer", "description": "Total matches played" },
+        "lives": { "type": "integer", "description": "Current play lives (0 to 10)" },
+        "lastLifeEpochMs": { "type": "integer", "description": "Last life recharge timestamp in millis" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE"] },
+        "skinToneIndex": { "type": "integer" },
+        "faceStyleIndex": { "type": "integer" },
+        "hairStyleIndex": { "type": "integer" },
+        "equippedOutfitId": { "type": "string" },
+        "equippedBagId": { "type": "string" },
+        "equippedEmoteId": { "type": "string" },
+        "ownedSkinIds": { "type": "array" },
+        "ownedWeaponIds": { "type": "array" },
+        "weaponLevels": { "type": "object" },
+        "battlePassXp": { "type": "integer" },
+        "claimedPassTiers": { "type": "array" },
+        "claimedMailIds": { "type": "array" },
+        "clanName": { "type": "string" },
+        "consentAccepted": { "type": "boolean" },
+        "personalizedAdsConsent": { "type": "boolean" },
+        "online": { "type": "boolean" },
+        "country": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceId", "pseudo", "friendCode", "coins", "diamonds", "level", "xp", "kills", "wins", "matchesPlayed", "lives", "lastLifeEpochMs", "gender", "skinToneIndex", "faceStyleIndex", "hairStyleIndex", "equippedOutfitId", "equippedBagId", "equippedEmoteId", "ownedSkinIds", "ownedWeaponIds", "weaponLevels", "battlePassXp", "claimedPassTiers", "claimedMailIds", "clanName", "consentAccepted", "personalizedAdsConsent", "online", "country", "createdAt", "updatedAt"]
+    },
+    "FriendCodeEntry": {
+      "title": "FriendCodeEntry",
+      "description": "Lookup index mapping friend codes (DZ-XXXX-YY) to deviceId",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "pseudo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "deviceId", "pseudo", "createdAt"]
+    },
+    "FriendLink": {
+      "title": "FriendLink",
+      "description": "Mutual friend entry stored under a player's deviceId",
+      "type": "object",
+      "properties": {
+        "friendDeviceId": { "type": "string" },
+        "pseudo": { "type": "string" },
+        "friendCode": { "type": "string" },
+        "online": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["friendDeviceId", "pseudo", "friendCode", "online", "createdAt"]
+    },
+    "MatchInvite": {
+      "title": "MatchInvite",
+      "description": "Real-time squad/duo/private room invitation between friends",
+      "type": "object",
+      "properties": {
+        "fromDeviceId": { "type": "string" },
+        "fromPseudo": { "type": "string" },
+        "toDeviceId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["DUO", "SQUAD", "PRIVATE"] },
+        "cityId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromDeviceId", "fromPseudo", "toDeviceId", "mode", "cityId", "roomCode", "status", "createdAt", "updatedAt"]
+    },
+    "MatchmakingTicket": {
+      "title": "MatchmakingTicket",
+      "description": "10-second public matchmaking ticket for pairing live players",
+      "type": "object",
+      "properties": {
+        "deviceId": { "type": "string" },
+        "pseudo": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "matchId": { "type": "string" },
+        "cityId": { "type": "string" },
+        "status": { "type": "string", "enum": ["searching", "matched"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceId", "pseudo", "mode", "matchId", "cityId", "status", "createdAt", "updatedAt"]
+    },
+    "PrivateRoom": {
+      "title": "PrivateRoom",
+      "description": "Friend private match room with host-selected Cameroon city and player count",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "hostDeviceId": { "type": "string" },
+        "hostPseudo": { "type": "string" },
+        "cityId": { "type": "string" },
+        "maxPlayers": { "type": "integer" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD", "PRIVATE"] },
+        "memberIds": { "type": "array" },
+        "status": { "type": "string", "enum": ["waiting", "started", "finished"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "hostDeviceId", "hostPseudo", "cityId", "maxPlayers", "mode", "memberIds", "status", "createdAt", "updatedAt"]
+    },
+    "SupportReport": {
+      "title": "SupportReport",
+      "description": "Player report or support message",
+      "type": "object",
+      "properties": {
+        "reporterDeviceId": { "type": "string" },
+        "reportedPseudo": { "type": "string" },
+        "reason": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterDeviceId", "reportedPseudo", "reason", "description", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/players/{deviceId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Primary device-ID player profile and progression"
+    },
+    "/friend_codes/{code}": {
+      "schema": { "$ref": "#/entities/FriendCodeEntry" },
+      "description": "Friend code lookup registry"
+    },
+    "/players/{deviceId}/friends/{friendDeviceId}": {
+      "schema": { "$ref": "#/entities/FriendLink" },
+      "description": "Player's friend list subcollection"
+    },
+    "/match_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/MatchInvite" },
+      "description": "Game invites sent between friends"
+    },
+    "/matchmaking_queue/{ticketId}": {
+      "schema": { "$ref": "#/entities/MatchmakingTicket" },
+      "description": "10s public matchmaking queue tickets"
+    },
+    "/private_rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/PrivateRoom" },
+      "description": "Private friend game rooms"
+    },
+    "/support_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SupportReport" },
+      "description": "Player reports and support tickets"
+    }
+  }
+}

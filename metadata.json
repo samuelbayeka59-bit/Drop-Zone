@@ -1,0 +1,6 @@
+{
+  "name": "DROP ZONE",
+  "description": "Jeu Battle Royale 3ème personne au Cameroun (10 villes dont Douala), comptes par ID d'appareil, multijoueur temps réel, amis par code et mises à jour GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
